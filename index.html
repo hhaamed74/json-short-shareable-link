@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>JSON → Short Shareable Link</title>
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="top">
+        <div>
+          <h1>JSON → Short Link</h1>
+          <p class="muted">
+            Paste JSON, upload a file, or load by short id. Generate a short
+            link and share it.
+          </p>
+        </div>
+        <div class="controls">
+          <button id="themeToggle" class="ghost">🌙</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="left">
+          <label class="label">JSON input</label>
+          <textarea
+            id="inputJson"
+            spellcheck="false"
+            aria-label="Paste JSON here"
+          >
+{
+  "string": "Hamed",
+  "number": 100,
+  "object": { "EG": "Cairo", "KSA": "Riyadh" },
+  "array": ["HTML", "CSS", "JS"],
+  "boolean": true,
+  "null": null
+}
+        </textarea
+          >
+
+          <div class="row">
+            <button id="gen">Generate Short Link</button>
+            <button
+              id="genInline"
+              class="ghost"
+              title="Generate but keep JSON in viewer"
+            >
+              Generate & View
+            </button>
+            <label class="upload ghost">
+              Upload JSON
+              <input
+                id="fileInput"
+                type="file"
+                accept=".json,application/json"
+                style="display: none"
+              />
+            </label>
+            <button id="clear" class="ghost">Clear</button>
+          </div>
+
+          <div class="row mt8">
+            <input
+              id="customId"
+              type="text"
+              placeholder="Optional: custom id (a–z0-9, 4-12 chars)"
+            />
+            <button id="useCustom" class="ghost">Use</button>
+          </div>
+
+          <div class="note">Generated Link:</div>
+          <div id="out" class="out">No link generated yet.</div>
+
+          <div class="row mt8">
+            <button id="copyBtn" class="ghost">Copy Link</button>
+            <button id="openBtn" class="ghost">Open Link</button>
+            <div style="flex: 1"></div>
+            <button id="shareBtn" class="ghost">Share</button>
+          </div>
+
+          <div class="note mt12">History</div>
+          <div id="history" class="history">No history yet.</div>
+        </section>
+
+        <aside class="right">
+          <div class="viewer-header">
+            <h3>Decoded JSON Viewer</h3>
+            <div class="viewer-actions">
+              <button id="collapseAll" class="ghost">Collapse</button>
+              <button id="expandAll" class="ghost">Expand</button>
+              <button id="downloadBtn" class="ghost">Download JSON</button>
+            </div>
+          </div>
+
+          <div id="viewer" class="viewer">
+            Open or generate a link to see JSON here.
+          </div>
+
+          <div class="share-row mt12">
+            <label class="muted small">Quick share:</label>
+            <div class="share-buttons">
+              <button id="whatsapp" class="ghost">WhatsApp</button>
+              <button id="twitter" class="ghost">Twitter</button>
+              <button id="linkedin" class="ghost">LinkedIn</button>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <footer>
+        <small class="muted"
+          >Tip: use Ctrl/Cmd + Enter to generate. Short links are stored in
+          localStorage.</small
+        >
+      </footer>
+    </div>
+
+    <!-- JS -->
+    <script src="app.js"></script>
+  </body>
+</html>
